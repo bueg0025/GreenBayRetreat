@@ -1,0 +1,6 @@
+# Send old .html URLs to the clean URLs (301). The "!" forces the rule even though the .html file exists.
+/index.html      /          301!
+/property.html   /property  301!
+/location.html   /location  301!
+/rates.html      /rates     301!
+/book.html       /book      301!
