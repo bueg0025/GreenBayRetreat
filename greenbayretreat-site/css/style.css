@@ -12,7 +12,9 @@
   --color-cream-100: #f3ede0;
   --color-cream-200: #e9dfc8;
   --color-brass-500: #b6893f;
-  --color-brass-600: #96702f;
+  --color-brass-600: #86601f; /* text + button fill on light backgrounds: 4.9:1 on cream, 5.7:1 with white text */
+  --color-brass-700: #6c4c16; /* hover */
+  --color-footer-muted: #a89f90; /* footer fine print on charcoal: 6.3:1 */
   --color-charcoal-900: #201d1a;
   --color-charcoal-700: #3a352f;
   --color-charcoal-500: #6b6459;
@@ -124,11 +126,11 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
 .btn:hover { transform: translateY(-1px); }
 
 .btn--primary {
-  background: var(--color-brass-500);
+  background: var(--color-brass-600);
   color: var(--color-white);
   box-shadow: var(--shadow-sm);
 }
-.btn--primary:hover { background: var(--color-brass-600); box-shadow: var(--shadow-md); }
+.btn--primary:hover { background: var(--color-brass-700); box-shadow: var(--shadow-md); }
 
 .btn--ghost {
   background: transparent;
@@ -170,7 +172,7 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   color: var(--color-forest-900);
   letter-spacing: 0.01em;
 }
-.brand span { color: var(--color-brass-500); }
+.brand span { color: var(--color-brass-600); }
 
 .nav-links {
   display: flex;
@@ -188,9 +190,15 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   transition: color var(--transition);
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-brass-600); }
+/* the header CTA is a .btn: keep its white label (the rule above would otherwise recolour it) */
+.nav-links a.btn, .nav-links a.btn:hover { color: var(--color-white); }
 
 .nav-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: none;
   cursor: pointer;
@@ -227,6 +235,12 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   }
   .nav-toggle { display: inline-flex; }
   .nav-links .btn { width: 100%; }
+  .nav { padding: 10px 0; }
+  .nav-links { top: 65px; height: calc(100vh - 65px); height: calc(100dvh - 65px); }
+  .nav-links a:not(.btn) { display: flex; align-items: center; min-height: 44px; }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-grid a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-grid li { margin-bottom: 0; }
 }
 
 /* ---------- Hero ---------- */
@@ -478,7 +492,7 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--color-brass-500);
+  border-color: var(--color-brass-600);
 }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 620px) { .form-row { grid-template-columns: 1fr; } }
@@ -519,6 +533,7 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   margin-bottom: 24px;
 }
 .map-filter-btn {
+  min-height: 44px;
   padding: 9px 18px;
   border-radius: 999px;
   border: 1px solid var(--color-cream-200);
@@ -544,6 +559,9 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   border: 1px solid var(--color-cream-200);
   background: var(--color-cream-100);
 }
+/* Leaflet's +/- zoom buttons default to 30px; make them 44px tap targets */
+.attractions-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+.map-pin { display: flex; align-items: center; justify-content: center; }
 .map-pin span {
   display: block;
   width: 16px;
@@ -597,7 +615,7 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   margin-bottom: 40px;
 }
 @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } }
-.footer-grid h4 { color: var(--color-cream-50); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.footer-grid h3 { color: var(--color-cream-50); font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .footer-grid p { color: var(--color-cream-200); }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; }
 .footer-grid li { margin-bottom: 10px; }
@@ -611,7 +629,7 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   flex-wrap: wrap;
   gap: 12px;
   font-size: 0.82rem;
-  color: var(--color-charcoal-500);
+  color: var(--color-footer-muted);
 }
 
 /* ---------- Page hero (interior pages) ---------- */
@@ -627,10 +645,13 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   color: var(--color-cream-200);
   margin-bottom: 18px;
 }
-.breadcrumb a { color: var(--color-cream-200); opacity: 0.8; }
+.breadcrumb a { color: var(--color-cream-200); opacity: 0.9; text-decoration: underline; text-underline-offset: 3px; }
 .breadcrumb a:hover { opacity: 1; }
 
 /* ---------- Utility ---------- */
+.card-title { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+/* Visible marker for text the owner still has to supply. Remove the class once the real text is in. */
+.placeholder { background: #fff3b0; color: #201d1a; padding: 1px 6px; border-radius: 3px; font-weight: 600; }
 .mt-0 { margin-top: 0; }
 .text-center { text-align: center; }
 .badge-dot::before {
@@ -641,3 +662,13 @@ p { margin: 0 0 1em; color: var(--color-charcoal-700); }
   background: var(--color-brass-500);
   margin-right: 8px;
 }
+
+/* ---------- Trust strip ("Why book direct") ---------- */
+.trust-strip { background: var(--color-cream-100); border-bottom: 1px solid rgba(0,0,0,0.06); padding: 16px 0; }
+.trust-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+.trust-list li { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600; color: var(--color-charcoal-900); }
+.trust-check { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-forest-700); color: #fff; font-size: 0.8rem; flex: none; }
+.trust-list--card { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.08); }
+
+.rules-list { margin: 0; padding-left: 20px; }
+.rules-list li { margin-bottom: 6px; color: var(--color-charcoal-900); }
